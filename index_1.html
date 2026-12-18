@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>John's Take</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f6b3f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="John's Take">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#23301f;--mute:#6b7561;--line:#e4dcc9;--plant:#3f7d4e;--plant-bg:#e3f0e3;--animal:#b8561f;--animal-bg:#f8e6d6;--bird:#2f6f9a;--bird-bg:#dcebf6;--accent:#2f6b3f;--on:#fff;--danger:#b3261e;--shadow:0 1px 2px rgba(35,48,31,.08),0 6px 18px rgba(35,48,31,.07)}
+@media(prefers-color-scheme:dark){:root{--bg:#141a12;--card:#1d2619;--ink:#eef2e6;--mute:#9aa68f;--line:#2e3a29;--plant:#7fc08f;--plant-bg:#223a27;--animal:#f0a070;--animal-bg:#3d2a1c;--bird:#7fb6e0;--bird-bg:#1f3345;--accent:#7fc08f;--on:#10200f;--danger:#ff8a80;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(96px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.serif{font-family:Georgia,"Times New Roman",serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* wallpaper: soft colour glows plus a tiled leaf, bird, paw and sprig doodle */
+:root{--wall:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%233f7d4e' stroke-opacity='.2' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 34C10 18 22 8 36 10C38 24 28 36 14 34ZM14 34L30 16'/%3E%3Cpath d='M66 30Q76 20 84 30Q92 20 102 30'/%3E%3Cellipse cx='30' cy='98' rx='9' ry='7'/%3E%3Ccircle cx='19' cy='86' r='3.5'/%3E%3Ccircle cx='26' cy='80' r='3.5'/%3E%3Ccircle cx='34' cy='80' r='3.5'/%3E%3Ccircle cx='41' cy='86' r='3.5'/%3E%3Cpath d='M88 110V86M88 98Q78 96 76 86Q86 86 88 98M88 92Q98 90 100 80Q90 80 88 92'/%3E%3C/svg%3E")}
+@media(prefers-color-scheme:dark){:root{--wall:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120' fill='none' stroke='%237fc08f' stroke-opacity='.16' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 34C10 18 22 8 36 10C38 24 28 36 14 34ZM14 34L30 16'/%3E%3Cpath d='M66 30Q76 20 84 30Q92 20 102 30'/%3E%3Cellipse cx='30' cy='98' rx='9' ry='7'/%3E%3Ccircle cx='19' cy='86' r='3.5'/%3E%3Ccircle cx='26' cy='80' r='3.5'/%3E%3Ccircle cx='34' cy='80' r='3.5'/%3E%3Ccircle cx='41' cy='86' r='3.5'/%3E%3Cpath d='M88 110V86M88 98Q78 96 76 86Q86 86 88 98M88 92Q98 90 100 80Q90 80 88 92'/%3E%3C/svg%3E")}}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:var(--wall) 0 0/150px 150px,
+  radial-gradient(circle at 10% 0%,color-mix(in srgb,var(--plant) 20%,transparent),transparent 48%),
+  radial-gradient(circle at 100% 35%,color-mix(in srgb,var(--bird) 16%,transparent),transparent 50%),
+  radial-gradient(circle at 0% 100%,color-mix(in srgb,var(--animal) 16%,transparent),transparent 48%)}
+</style>
+
+<style>
+.top{max-width:640px;margin:0 auto;padding:22px 18px 6px}
+.top h1{margin:0;font-size:32px;line-height:1.1;letter-spacing:-.01em}
+.top h1 span{color:var(--accent)}
+.tag{margin:4px 0 0;color:var(--mute);font-size:14px}
+.stats{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:14px;display:flex;gap:6px;align-items:baseline}
+.stat b{font-size:20px}
+</style>
+<header class="top">
+  <h1 class="serif">John's <span>Take</span></h1>
+  <p class="tag">Post every plant, animal and bird you come across.</p>
+  <div class="stats" id="stats" aria-live="polite"></div>
+</header>
+
+<style>
+.controls{max-width:640px;margin:0 auto;padding:10px 18px;position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.search{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);outline:none}
+.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.chips{display:flex;gap:6px;margin-top:10px}
+.chip{flex:1 1 0;min-width:0;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 4px;font-size:13px;white-space:nowrap;font-weight:600;min-height:44px}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+</style>
+<div class="controls">
+  <input class="search" id="q" type="search" placeholder="Search name, place or your take" aria-label="Search posts" autocomplete="off">
+  <div class="chips" id="chips"></div>
+</div>
+
+<style>
+.note{max-width:640px;margin:6px auto 0;padding:0 18px;color:var(--mute);font-size:13px}
+.feed{max-width:640px;margin:0 auto;padding:6px 18px;display:grid;gap:16px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.ph{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line);border:0;padding:0}
+.noph{aspect-ratio:16/7;display:grid;place-items:center;font-size:44px}
+.noph.plant{background:var(--plant-bg)}.noph.animal{background:var(--animal-bg)}.noph.bird{background:var(--bird-bg)}
+.pb{padding:14px 16px 12px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.pill.plant{background:var(--plant-bg);color:var(--plant)}.pill.animal{background:var(--animal-bg);color:var(--animal)}.pill.bird{background:var(--bird-bg);color:var(--bird)}
+.when{font-size:13px;color:var(--mute)}
+.pills{display:flex;gap:6px;align-items:center}
+.pill.new{background:var(--accent);color:var(--on)}
+.pill.john{background:var(--line);color:var(--ink)}
+.day{margin:10px 2px 0;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+.day span:last-child{font-weight:600;letter-spacing:0;text-transform:none;color:var(--mute)}
+.pn{margin:8px 0 0;font-size:22px;line-height:1.2}
+.sp{margin:2px 0 0;color:var(--mute);font-style:italic;font-size:14px}
+.pl{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.pd{margin:6px 0 0;padding:8px 12px;border-left:3px solid var(--line);font-size:14px;color:var(--mute);white-space:pre-wrap;overflow-wrap:anywhere}
+.cap{margin:10px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.acts{display:flex;gap:4px;margin-top:12px;border-top:1px solid var(--line);padding-top:8px;flex-wrap:wrap;align-items:center}
+.act{background:none;border:0;border-radius:10px;padding:10px 12px;min-height:44px;font-size:14px;font-weight:600;color:var(--mute)}
+.act:hover{background:var(--bg);color:var(--ink)}
+.act.del{margin-left:auto}
+.act.danger{color:var(--danger)}
+.ask{font-size:14px;color:var(--danger);font-weight:600;padding:0 6px}
+.empty{text-align:center;padding:48px 16px;color:var(--mute)}
+.empty .big{font-size:56px}
+.empty h2{margin:8px 0 4px;color:var(--ink);font-size:22px}
+.btn{border:0;border-radius:14px;background:var(--accent);color:var(--on);font-weight:700;padding:13px 20px;min-height:48px}
+.btn[disabled]{opacity:.55}
+.skel{height:220px;border-radius:20px;background:linear-gradient(90deg,var(--line),var(--card),var(--line));background-size:200% 100%;animation:sh 1.4s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+</style>
+<div class="note" id="note"></div>
+<main class="feed" id="feed" aria-live="polite"></main>
+
+<style>
+.fab{position:fixed;right:calc(18px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:8;border:0;border-radius:999px;background:var(--accent);color:var(--on);font-weight:800;font-size:16px;padding:0 22px;height:56px;box-shadow:0 8px 24px rgba(0,0,0,.28);display:flex;align-items:center;gap:8px}
+.fab[disabled]{opacity:.55}
+.fab[hidden]{display:none}
+.fab span{font-size:24px;line-height:1}
+</style>
+<button class="fab" id="fab" disabled><span>+</span> Post</button>
+
+<style>
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(10,16,8,.55);display:flex;align-items:flex-end;justify-content:center}
+.scrim[hidden]{display:none}
+.sheet{width:100%;max-width:640px;max-height:94dvh;overflow-y:auto;background:var(--card);border-radius:24px 24px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.sheet h2{margin:0 0 12px;font-size:22px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.seg button{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px;font-weight:700;min-height:48px}
+.seg button[aria-pressed=true].plant{border-color:var(--plant);background:var(--plant-bg);color:var(--plant)}
+.seg button[aria-pressed=true].animal{border-color:var(--animal);background:var(--animal-bg);color:var(--animal)}
+.seg button[aria-pressed=true].bird{border-color:var(--bird);background:var(--bird-bg);color:var(--bird)}
+.drop{position:relative;border:2px dashed var(--line);border-radius:16px;min-height:150px;display:grid;place-items:center;overflow:hidden;background:var(--bg);margin-bottom:10px}
+.drop img{width:100%;max-height:300px;object-fit:cover;display:block}
+.drop .hint{color:var(--mute);font-size:14px;text-align:center;padding:16px}
+.pickers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.pick{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:11px;text-align:center;font-weight:600;font-size:14px;min-height:46px;display:grid;place-items:center}
+.pick input{display:none}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:12px 0 4px}
+.in{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);outline:none}
+.in:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.in.bad{border-color:var(--danger)}
+textarea.in{min-height:96px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.foot{display:flex;gap:10px;margin-top:18px}
+.foot .btn{flex:1}
+.ghost{border:1px solid var(--line);background:none;border-radius:14px;padding:13px 18px;font-weight:700;min-height:48px}
+.lb{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.92);display:grid;place-items:center;padding:12px}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px;font-size:14px;max-width:88vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+</style>
+<div class="scrim" id="scrim" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="st">
+    <h2 class="serif" id="st">New post</h2>
+    <div class="seg" id="seg">
+      <button type="button" class="plant" data-k="plant" aria-pressed="true">🌿 Plant</button>
+      <button type="button" class="animal" data-k="animal" aria-pressed="false">🐾 Animal</button>
+      <button type="button" class="bird" data-k="bird" aria-pressed="false">🐦 Bird</button>
+    </div>
+    <div class="drop" id="drop"><div class="hint">Add a photo from your camera or gallery</div></div>
+    <div class="pickers">
+      <label class="pick">📷 Take photo<input type="file" id="cam" accept="image/*" capture="environment"></label>
+      <label class="pick">🖼️ Gallery<input type="file" id="gal" accept="image/*"></label>
+    </div>
+    <label class="f" for="f-name">What is it?</label>
+    <input class="in" id="f-name" maxlength="80" placeholder="e.g. Hibiscus, goat, mango tree" autocomplete="off">
+    <label class="f" for="f-sp">Species or breed (optional)</label>
+    <input class="in" id="f-sp" maxlength="80" autocomplete="off">
+    <div class="two">
+      <div><label class="f" for="f-pl">Where (optional)</label><input class="in" id="f-pl" maxlength="80" autocomplete="off"></div>
+      <div><label class="f" for="f-dt">Date</label><input class="in" id="f-dt" type="date"></div>
+    </div>
+    <label class="f" for="f-pd">About the place (optional)</label>
+    <textarea class="in" id="f-pd" maxlength="600" style="min-height:72px" placeholder="Describe the spot: habitat, landmarks, how to find it..."></textarea>
+    <label class="f" for="f-cap">Your take</label>
+    <textarea class="in" id="f-cap" maxlength="1500" placeholder="What makes it special? Notes, care, behaviour..."></textarea>
+    <div class="foot"><button type="button" class="ghost" id="cancel">Cancel</button><button type="button" class="btn" id="save">Post it</button></div>
+  </div>
+</div>
+<style>
+.bk{max-width:640px;margin:8px auto 0;padding:0 18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--mute);font-size:13px}
+.bk button,.bk label{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;font-weight:600;font-size:13px;min-height:44px;display:inline-grid;place-items:center;cursor:pointer;color:var(--ink)}
+.bk input{display:none}
+</style>
+<div class="bk"><span>Saved on this phone.</span><button type="button" id="exp">Export backup</button><label>Import backup<input type="file" id="imp" accept="application/json,.json"></label></div>
+<div class="lb" id="lb" hidden><img id="lbi" alt=""></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+function h(tag,attrs,...kids){const e=document.createElement(tag);for(const k in attrs||{}){const v=attrs[k];if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v)}for(const c of kids.flat())if(c!=null&&c!==false)e.append(c.nodeType?c:document.createTextNode(c));return e}
+const KINDS={plant:{e:'🌿',one:'Plant',many:'Plants'},animal:{e:'🐾',one:'Animal',many:'Animals'},bird:{e:'🐦',one:'Bird',many:'Birds'}};
+let LASTSEEN=null;try{LASTSEEN=+localStorage.getItem('jt-seen')||null}catch(e){}
+const localDate=ms=>new Date(ms-new Date(ms).getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const upDay=p=>p.createdAt?localDate(p.createdAt):(p.date||'');
+function dayLabel(k){
+  if(k===localDate(Date.now()))return 'Today';
+  if(k===localDate(Date.now()-864e5))return 'Yesterday';
+  try{return new Date(k+'T00:00').toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:'numeric'})}catch(e){return k}
+}
+const isJohn=p=>p.from==='john';
+const isNew=p=>isJohn(p)&&LASTSEEN&&p.createdAt>LASTSEEN;
+const count=k=>S.posts.filter(p=>p.kind===k).length;
+const S={posts:[],readonly:false,filter:'all',q:'',mode:'pending',col:null,assets:null,confirm:null};
+let D=null; // composer draft
+let tt;
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+function today(){return new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+function fmt(d){try{return new Date(d+'T00:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}catch(e){return d||''}}
+function src(p){return p.photo||(p.photoId?'/_blob/'+p.photoId:'')}
+
+/* ---------- render ---------- */
+function visible(){
+  const q=S.q.trim().toLowerCase();
+  return S.posts.filter(p=>(S.filter==='all'||p.kind===S.filter)&&(!q||[p.name,p.species,p.place,p.placeNote,p.caption].some(x=>(x||'').toLowerCase().includes(q))))
+    .sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)||(b.date||'').localeCompare(a.date||''));
+}
+function render(){
+  const newN=LASTSEEN?S.posts.filter(isNew).length:0,nJ=S.posts.filter(isJohn).length;
+  $('#stats').replaceChildren(...Object.entries(KINDS).map(([k,v])=>h('div',{class:'stat'},h('b',null,count(k)),(count(k)===1?v.one:v.many).toLowerCase())));
+  $('#chips').replaceChildren(...[['all','All',S.posts.length],...Object.entries(KINDS).map(([k,v])=>[k,v.many,count(k)])].map(([k,l,n])=>h('button',{class:'chip','aria-pressed':String(S.filter===k),onclick:()=>{S.filter=k;render()}},`${l} ${n}`)));
+  $('#fab').disabled=S.mode!=='ready';
+  $('#fab').hidden=S.readonly;
+  $('#note').textContent=S.mode==='error'?'Saving is not available in this browser. Try Chrome or Safari.':nJ?(`John's library: ${nJ} post${nJ===1?'':'s'} saved on this phone for offline reading.`+(newN?` ${newN} new since your last visit.`:'')):'';
+  const feed=$('#feed');
+  if(S.mode==='pending'){feed.replaceChildren(h('div',{class:'skel'}),h('div',{class:'skel'}));return}
+  const list=visible();
+  if(!list.length){
+    const none=!S.posts.length;
+    feed.replaceChildren(h('div',{class:'empty'},h('div',{class:'big'},none?'🌱':'🔍'),h('h2',{class:'serif'},none?'Nothing posted yet':'No matches'),h('p',null,none?(S.readonly?'John has not posted anything yet. Check back soon.':'Snap your first plant, animal or bird and give it your take.'):'Try a different word or filter.'),none&&!S.readonly?h('button',{class:'btn',onclick:()=>openSheet()},'Post your first'):null));
+    return;
+  }
+  const kids=[];let last='';
+  for(const p of list){
+    const k=upDay(p);
+    if(k!==last){last=k;const n=list.filter(x=>upDay(x)===k).length;kids.push(h('h2',{class:'day'},h('span',null,dayLabel(k)),h('span',null,n+(n===1?' post':' posts'))))}
+    kids.push(card(p));
+  }
+  feed.replaceChildren(...kids);
+}
+function card(p){
+  const K=KINDS[p.kind]||KINDS.animal,s=src(p),emoji=K.e;
+  const ask=S.confirm===p.id;
+  return h('article',{class:'post'},
+    s?h('button',{class:'ph',onclick:()=>{$('#lbi').src=s;$('#lbi').alt=p.name;$('#lb').hidden=false},'aria-label':'View photo of '+p.name,style:'background:center/cover url("'+s.replace(/"/g,'%22')+'")'}):h('div',{class:'noph '+p.kind},emoji),
+    h('div',{class:'pb'},
+      h('div',{class:'row'},h('span',{class:'pills'},h('span',{class:'pill '+p.kind},K.one),isJohn(p)?h('span',{class:'pill john'},"John's"):null,isNew(p)?h('span',{class:'pill new'},'New'):null),h('span',{class:'when'},fmt(p.date))),
+      h('h3',{class:'pn serif'},p.name),
+      p.species?h('p',{class:'sp'},p.species):null,
+      p.place?h('p',{class:'pl'},'📍 '+p.place):null,
+      p.placeNote?h('p',{class:'pd'},p.placeNote):null,
+      p.caption?h('p',{class:'cap'},p.caption):null,
+      h('div',{class:'acts'},
+        ask?[h('span',{class:'ask'},'Delete this post?'),h('button',{class:'act danger',onclick:()=>del(p)},'Yes, delete'),h('button',{class:'act',onclick:()=>{S.confirm=null;render()}},'Keep')]
+        :isJohn(p)?[h('button',{class:'act',onclick:()=>copy(p)},'Copy')]
+        :[h('button',{class:'act',onclick:()=>openSheet(p)},'Edit'),h('button',{class:'act',onclick:()=>copy(p)},'Copy'),h('button',{class:'act del',onclick:()=>{S.confirm=p.id;render()}},'Delete')])));
+}
+async function copy(p){
+  const t=`${(KINDS[p.kind]||KINDS.animal).e} ${p.name}${p.species?` (${p.species})`:''}\n${p.caption?p.caption+'\n':''}${p.place?'📍 '+p.place+(p.placeNote?' ('+p.placeNote+')':'')+' · ':''}${fmt(p.date)}`;
+  try{await navigator.clipboard.writeText(t);toast('Post text copied')}catch(e){toast('Could not copy. Select the text instead.')}
+}
+$('#q').addEventListener('input',e=>{S.q=e.target.value;render()});
+
+/* ---------- photo handling ---------- */
+function shrink(file,max,q,out){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{let w=img.naturalWidth,hh=img.naturalHeight;const s=Math.min(1,max/Math.max(w,hh));w=Math.round(w*s);hh=Math.round(hh*s);const c=document.createElement('canvas');c.width=w;c.height=hh;c.getContext('2d').drawImage(img,0,0,w,hh);URL.revokeObjectURL(url);if(out==='blob')c.toBlob(b=>b?res(b):rej(new Error('encode')),'image/jpeg',q);else res(c.toDataURL('image/jpeg',q))};img.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('read'))};img.src=url})}
+
+/* ---------- composer ---------- */
+let sheetOpen=false,prevUrl=null;
+function openSheet(p,restore){
+  D=restore?{...restore,file:null,photoSrc:restore.id?src(S.posts.find(x=>x.id===restore.id)||{}):''}
+   :p?{id:p.id,kind:p.kind,name:p.name,species:p.species||'',place:p.place||'',placeNote:p.placeNote||'',date:p.date||today(),touched:true,caption:p.caption||'',file:null,photoSrc:src(p)}
+   :{id:null,kind:'plant',name:'',species:'',place:'',placeNote:'',date:today(),touched:false,caption:'',file:null,photoSrc:''};
+  $('#st').textContent=D.id?'Edit post':'New post';
+  $('#save').textContent=D.id?'Save changes':'Post it';
+  $('#f-name').value=D.name;$('#f-sp').value=D.species;$('#f-pl').value=D.place;$('#f-pd').value=D.placeNote||'';$('#f-dt').value=D.date;$('#f-cap').value=D.caption;
+  $('#f-name').classList.remove('bad');
+  setKind(D.kind);showPhoto();
+  $('#scrim').hidden=false;sheetOpen=true;snap();
+}
+function closeSheet(){$('#scrim').hidden=true;sheetOpen=false;D=null;if(prevUrl){URL.revokeObjectURL(prevUrl);prevUrl=null}snap()}
+function setKind(k){D.kind=k;document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)))}
+function showPhoto(){
+  const d=$('#drop');
+  if(D.photoSrc)d.replaceChildren(h('img',{src:D.photoSrc,alt:'Selected photo'}));
+  else d.replaceChildren(h('div',{class:'hint'},'Add a photo from your camera or gallery'));
+}
+document.querySelectorAll('#seg button').forEach(b=>b.addEventListener('click',()=>{setKind(b.dataset.k);snap()}));
+for(const [id,key] of [['#f-name','name'],['#f-sp','species'],['#f-pl','place'],['#f-pd','placeNote'],['#f-cap','caption']])$(id).addEventListener('input',e=>{D[key]=e.target.value;if(key==='name')e.target.classList.remove('bad');snap()});
+$('#f-dt').addEventListener('input',e=>{D.date=e.target.value;D.touched=true;snap()});
+for(const id of ['#cam','#gal'])$(id).addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value='';
+  if(!f||!D)return;
+  D.file=f;if(prevUrl)URL.revokeObjectURL(prevUrl);prevUrl=URL.createObjectURL(f);D.photoSrc=prevUrl;showPhoto();
+});
+$('#cancel').addEventListener('click',closeSheet);
+$('#scrim').addEventListener('click',e=>{if(e.target.id==='scrim')closeSheet()});
+$('#fab').addEventListener('click',()=>openSheet());
+$('#lb').addEventListener('click',()=>{$('#lb').hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#lb').hidden)$('#lb').hidden=true;else if(sheetOpen)closeSheet()}});
+
+/* ---------- storage: IndexedDB on this phone ---------- */
+let idb=null;
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open('johns-take',1);r.onupgradeneeded=()=>r.result.createObjectStore('posts',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function tx(mode,fn){return new Promise((res,rej)=>{const t=idb.transaction('posts',mode),r=fn(t.objectStore('posts'));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
+const dbAll=()=>tx('readonly',s=>s.getAll());
+const dbPut=p=>tx('readwrite',s=>s.put(p));
+const dbDel=id=>tx('readwrite',s=>s.delete(id));
+function snap(){}
+
+/* ---------- save / delete ---------- */
+$('#save').addEventListener('click',async()=>{
+  if(!D)return;
+  const name=D.name.trim();
+  if(!name){$('#f-name').classList.add('bad');$('#f-name').focus();toast('Give it a name first');return}
+  const btn=$('#save'),label=btn.textContent,wasEdit=!!D.id;btn.disabled=true;btn.textContent='Saving…';
+  try{
+    const base={kind:D.kind,name,species:D.species.trim(),place:D.place.trim(),placeNote:(D.placeNote||'').trim(),caption:D.caption.trim(),date:D.touched&&D.date?D.date:today()};
+    const photo=D.file?await shrink(D.file,1280,.8,'dataurl'):null;
+    let rec;
+    if(wasEdit){rec={...(S.posts.find(x=>x.id===D.id)||{}),...base,id:D.id};if(photo)rec.photo=photo}
+    else{rec={...base,createdAt:Date.now(),id:Date.now().toString(36)+Math.random().toString(36).slice(2,6)};if(photo)rec.photo=photo}
+    await dbPut(rec);
+    const i=S.posts.findIndex(x=>x.id===rec.id);if(i>-1)S.posts[i]=rec;else S.posts.unshift(rec);
+    closeSheet();render();toast(wasEdit?'Saved':'Posted');
+  }catch(e){toast('Could not save. Phone storage may be full.')}
+  finally{btn.disabled=false;btn.textContent=label}
+});
+async function del(p){
+  try{await dbDel(p.id);S.posts=S.posts.filter(x=>x.id!==p.id);S.confirm=null;render();toast('Deleted')}
+  catch(e){toast('Could not delete. Try again.')}
+}
+
+/* ---------- backup ---------- */
+$('#exp').addEventListener('click',()=>{
+  try{
+    const blob=new Blob([JSON.stringify({app:"John's Take",version:1,posts:S.posts.filter(p=>!isJohn(p))})],{type:'application/json'});
+    const a=h('a',{href:URL.createObjectURL(blob),download:"johns-take-backup-"+today()+".json"});
+    document.body.append(a);a.click();a.remove();toast('Backup saved to your downloads');
+  }catch(e){toast('Could not make a backup')}
+});
+$('#imp').addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  try{
+    const data=JSON.parse(await f.text());const list=Array.isArray(data)?data:data.posts;
+    if(data&&data.app==="John's Take library"){const n=await applyLibrary(list);toast(n?`Library updated: ${n} post${n===1?'':'s'}`:'No posts found in that file');return}
+    let n=0;
+    for(const p of list||[]){
+      if(!p||typeof p.name!=='string'||!KINDS[p.kind]||typeof p.id!=='string')continue;
+      await dbPut(p);n++;
+    }
+    S.posts=await dbAll();render();toast(n?`Restored ${n} post${n===1?'':'s'}`:'No posts found in that file');
+  }catch(err){toast('That file could not be read')}
+});
+
+/* ---------- John's library: posts that come with the app, kept for offline reading ---------- */
+const okPost=p=>p&&typeof p.name==='string'&&KINDS[p.kind]&&typeof p.id==='string';
+async function applyLibrary(list){
+  const good=(list||[]).filter(okPost);
+  if(!good.length)return 0;
+  const keep=new Set(good.map(p=>'j-'+p.id));
+  for(const p of S.posts)if(isJohn(p)&&!keep.has(p.id))await dbDel(p.id);
+  for(const p of good)await dbPut({...p,id:'j-'+p.id,from:'john'});
+  S.posts=await dbAll();render();
+  return good.length;
+}
+async function syncLibrary(){
+  try{
+    const r=await fetch('library.json',{cache:'no-store'});
+    if(!r.ok)return;
+    const data=await r.json();
+    if(await applyLibrary(data.posts)){try{localStorage.setItem('jt-seen',String(Date.now()))}catch(e){}}
+  }catch(e){}
+}
+
+/* ---------- start ---------- */
+async function init(){
+  render();
+  try{idb=await openDB();S.posts=await dbAll();S.mode='ready'}catch(e){S.mode='error'}
+  render();
+  if(S.mode==='ready')syncLibrary();
+}
+init();
+if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+</script>
+</body>
+</html>
